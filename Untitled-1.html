@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise Letter 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;font-family:'Hind Siliguri',sans-serif;background:radial-gradient(circle at 20% 15%,#ffc2d9 0 12%,transparent 35%),radial-gradient(circle at 85% 80%,#b8d8ff 0 12%,transparent 40%),linear-gradient(160deg,#2b1b54,#6a2c70 55%,#b83b6e)}
+button{font:inherit;cursor:pointer}
+.card{width:min(370px,100%);height:660px;position:relative;border-radius:18px;overflow:hidden;background:#14235a;color:#fff;border:0;text-align:center;box-shadow:0 20px 50px #0007}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:36px;transition:opacity .5s}
+.front{background:linear-gradient(#ffd166,#ffd166) 50% 0/36px 100% no-repeat,linear-gradient(#ffd166,#ffd166) 0 50%/100% 36px no-repeat,radial-gradient(#fff5 5px,transparent 6px) 0 0/44px 44px,#d6244f}
+.bow{filter:drop-shadow(0 5px 5px #0005)}
+.tag{position:absolute;bottom:50px;background:#fff;color:#a3153b;font-weight:700;padding:8px 20px;border-radius:30px}
+.inside{opacity:0;gap:8px;padding:40px 30px;color:#1f1710;font-family:'Dancing Script',cursive;background:#fbfaf5 linear-gradient(#0001 1px,transparent 1px) 0 0/18px 18px}
+.open .front{opacity:0}
+.open .inside{opacity:1}
+.inside::before{content:"";position:absolute;inset:14px 0;background:radial-gradient(circle at 30% 30%,#e9d9b4,#d9c293);clip-path:polygon(0 1%,9% 0,18% 1.4%,30% .3%,42% 1.6%,55% .2%,67% 1.3%,80% 0,91% 1.5%,100% .5%,100% 99%,90% 100%,78% 98.6%,65% 99.8%,52% 98.4%,40% 99.7%,27% 98.5%,14% 100%,0 98.8%)}
+.inside>*{position:relative}
+.inside h1{font-size:34px;color:#fff;text-shadow:0 1px 3px #5a3d14aa}
+.inside p{font-size:19px;line-height:1.4;font-weight:600}
+.inside .from{color:#7a1f2b}
+.inside .corner{position:absolute}
+.tl{top:0;left:0}
+.br{bottom:0;right:0;transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.face{transition:none}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+</head>
+<body>
+<button class="card" aria-label="Open or close the gift" onclick="this.classList.toggle('open')">
+  <span class="face front">
+    <svg class="bow" viewBox="0 0 200 120" width="190" aria-hidden="true">
+      <g fill="#ffd166" stroke="#c98a12" stroke-width="3" stroke-linejoin="round">
+        <path d="M95 62L70 115l18-8 10 12 14-55zM105 62l25 53-18-8-10 12-14-55z"/>
+        <path d="M100 58C60 5 10 15 22 50s55 20 78 8zM100 58c40-53 90-43 78-8s-55 20-78 8z"/>
+        <rect x="84" y="44" width="32" height="30" rx="10"/>
+      </g>
+    </svg>
+    <span class="tag">Surprise Letter 💌 Tap to open</span>
+  </span>
+  <span class="face inside">
+    <svg class="corner tl" viewBox="0 0 120 100" width="120" aria-hidden="true">
+      <g id="sprig">
+        <g stroke="#5f6b3c" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M0 0Q50 25 105 85"/><path d="M15 8l26-4M15 8l2 24M35 21l27-3M35 21l1 27M56 38l27 0M56 38l-3 27M78 57l24 3M78 57l-6 24"/></g>
+        <g transform="translate(62 34)">
+          <path d="M0 0Q40-25 58 8Q25 35 0 0Z" fill="#c9a05f"/>
+          <g fill="#fffdf4" stroke="#8a7a55">
+            <path id="petal" d="M0 0C-12-12-9-30 0-36C9-30 12-12 0 0Z"/>
+            <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+          </g>
+          <circle r="6" fill="#d9b36c"/>
+        </g>
+      </g>
+    </svg>
+    <svg class="corner br" viewBox="0 0 120 100" width="120" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg viewBox="0 0 200 150" width="75" aria-hidden="true">
+      <path d="M100 4L76 52h48z" fill="#7b5cd6"/><circle cx="100" cy="7" r="7" fill="#ffd166"/>
+      <g fill="#c98d62"><circle cx="58" cy="58" r="20"/><circle cx="142" cy="58" r="20"/><circle cx="100" cy="95" r="52"/></g>
+      <ellipse cx="100" cy="113" rx="24" ry="19" fill="#ffe9d2"/>
+      <g fill="#3b2418"><circle cx="80" cy="90" r="6"/><circle cx="120" cy="90" r="6"/><ellipse cx="100" cy="106" rx="8" ry="5"/></g>
+      <path d="M88 116q12 12 24 0" fill="none" stroke="#3b2418" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#ff8fab"><circle cx="66" cy="108" r="8"/><circle cx="134" cy="108" r="8"/></g>
+    </svg>
+    <h1>Heyyy Dishaaaa,</h1>
+    <p>I hope this year brings you a lot of happiness, laughter and beautiful memories. May everything go well for you, and may you achieve all the things you've been working towards. Also, wishing you the very best for your SSC examination. I hope all your hard work pays off. Stay confident, keep smiling and never stop believing in yourself. I hope 2027 turns out to be a wonderful year for you.</p>
+    <p class="from">Happy New Year, Dishaaaa.❤️</p>
+  </span>
+</button>
+<canvas id="fx"></canvas>
+<script>
+const card=document.querySelector('.card'),cv=document.getElementById('fx'),c=cv.getContext('2d');
+let rockets=[],sparks=[],timers=[],running=false,W,H;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function launch(){
+  const ty=rnd(H*.1,H*.6),side=Math.random()<.5;
+  rockets.push({x:side?rnd(W*.03,W*.12):rnd(W*.88,W*.97),y:H,vx:rnd(-.15,.15),vy:-Math.sqrt(.16*(H-ty)),h:rnd(0,360)});
+  if(!running){running=true;draw();}
+}
+function explode(r){
+  for(let i=0;i<55;i++){
+    const a=rnd(0,6.283),v=Math.sqrt(Math.random())*2.4;
+    sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:rnd(.009,.018),h:r.h+rnd(-15,15)});
+  }
+}
+function line(p,color,w){
+  c.strokeStyle=color;c.lineWidth=w;c.beginPath();
+  c.moveTo(p.x-p.vx*1.5,p.y-p.vy*1.5);c.lineTo(p.x,p.y);c.stroke();
+}
+function draw(){
+  c.globalCompositeOperation='destination-out';
+  c.fillStyle='rgba(0,0,0,.22)';c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='source-over';c.lineCap='round';
+  rockets=rockets.filter(r=>{
+    r.x+=r.vx;r.y+=r.vy;r.vy+=.08;line(r,'#ffb347',3);
+    if(r.vy<0)return true;
+    explode(r);return false;
+  });
+  sparks=sparks.filter(p=>{
+    p.vx*=.97;p.vy=p.vy*.97+.06;p.x+=p.vx;p.y+=p.vy;p.life-=p.d;
+    if(p.life<=0)return false;
+    if(p.life>.3||Math.random()>.4){
+      line(p,`hsla(${p.h},100%,55%,${p.life*.3})`,4);
+      line(p,`hsla(${p.h},100%,${50+p.life*30}%,${p.life})`,1.5);
+    }
+    return true;
+  });
+  if(rockets.length||sparks.length)requestAnimationFrame(draw);
+  else{running=false;c.clearRect(0,0,W,H);}
+}
+card.addEventListener('click',()=>{
+  timers.forEach(clearTimeout);timers=[];
+  if(!card.classList.contains('open'))return;
+  W=cv.width=innerWidth;H=cv.height=innerHeight;
+  for(let i=0;i<10;i++)timers.push(setTimeout(launch,i*700));
+});
+</script>
+<script>
+let ac,loop;
+function note(freq,t,len,vol){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.08);
+  g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);
+}
+function tune(){
+  const t=ac.currentTime+.05;
+  [[523,659,784,659],[440,523,659,523],[349,440,523,440],[392,494,587,494]].forEach((bar,i)=>{
+    note(bar[0]/2,t+i*2,2.2,.08);
+    bar.forEach((n,j)=>note(n,t+i*2+j*.5,1.4,.1));
+  });
+}
+card.addEventListener('click',()=>{
+  clearInterval(loop);if(ac){ac.close();ac=null;}
+  if(!card.classList.contains('open'))return;
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  tune();loop=setInterval(tune,8000);
+});
+</script>
+</body>
+</html>
